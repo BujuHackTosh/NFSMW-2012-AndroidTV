@@ -30,9 +30,7 @@ jobs:
       - name: Download base APK from original build repository
         run: |
           mkdir -p base
-          curl -fL --retry 3 \
-            "https://github.com/BujuHackTosh/nfsmw-android-build/releases/download/base-apk/base-apk.apk" \\
-            -o base/base-apk.apk
+          curl -fL --retry 3 "https://github.com/BujuHackTosh/nfsmw-android-build/releases/download/base-apk/base-apk.apk" -o base/base-apk.apk
       - name: Restore signing key
         env:
           KS_B64: ${{ secrets.KEYSTORE_B64 }}
