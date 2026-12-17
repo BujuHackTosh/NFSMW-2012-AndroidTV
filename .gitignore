@@ -1,0 +1,7 @@
+work/
+*.apk
+*.obb
+*.jks
+*.keystore
+*.so
+*.log

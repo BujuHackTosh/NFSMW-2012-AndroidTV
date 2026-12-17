@@ -1,0 +1,12 @@
+--- a/smali/com/ea/nimble/tracking/NimbleTrackingS2SImpl.smali
++++ b/smali/com/ea/nimble/tracking/NimbleTrackingS2SImpl.smali
+@@ -2528,6 +2528,9 @@
+ .method protected postPendingEvents(Z)V
+     .locals 8
+ 
++    # stubbed: EA tracking server is dead
++    return-void
++
+     .line 397
+     invoke-static {p0}, Lcom/ea/nimble/Log$Helper;->LOGFUNC(Ljava/lang/Object;)V
+ 

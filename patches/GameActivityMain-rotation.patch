@@ -1,0 +1,48 @@
+--- a/smali/com/ea/ironmonkey/GameActivityMain.smali
++++ b/smali/com/ea/ironmonkey/GameActivityMain.smali
+@@ -2646,13 +2646,10 @@
+ 
+     .line 983
+     :goto_0
+-    sget-boolean v1, Lcom/ea/ironmonkey/GameActivityMain;->isAmazonDev:Z
++    iget-object v1, p0, Lcom/ea/ironmonkey/GameActivityMain;->accelerometer:Lcom/ea/ironmonkey/Accelerometer;
+ 
+     if-eqz v1, :cond_0
+ 
+-    .line 985
+-    iget-object v1, p0, Lcom/ea/ironmonkey/GameActivityMain;->accelerometer:Lcom/ea/ironmonkey/Accelerometer;
+-
+     invoke-virtual {v1, v0}, Lcom/ea/ironmonkey/Accelerometer;->updateOrientation(I)V
+ 
+     .line 1005
+@@ -4827,6 +4824,30 @@
+ 
+     invoke-static {}, Lcom/ea/ironmonkey/ControllerInputBridge;->resetConnection()V
+ 
++    iget-object v0, p0, Lcom/ea/ironmonkey/GameActivityMain;->accelerometer:Lcom/ea/ironmonkey/Accelerometer;
++
++    if-eqz v0, :cond_accel_skip
++
++    invoke-virtual {p0}, Lcom/ea/ironmonkey/GameActivityMain;->getWindow()Landroid/view/Window;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Landroid/view/Window;->getWindowManager()Landroid/view/WindowManager;
++
++    move-result-object v1
++
++    invoke-interface {v1}, Landroid/view/WindowManager;->getDefaultDisplay()Landroid/view/Display;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Landroid/view/Display;->getRotation()I
++
++    move-result v1
++
++    invoke-virtual {v0, v1}, Lcom/ea/ironmonkey/Accelerometer;->updateOrientation(I)V
++
++    :cond_accel_skip
++
+     .line 696
+     sget v0, Lcom/ea/ironmonkey/GameActivityMain;->state:I
+ 
