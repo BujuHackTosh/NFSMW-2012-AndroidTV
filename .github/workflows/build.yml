@@ -27,10 +27,12 @@ jobs:
           printf '#!/bin/sh\nexec java -jar /tmp/apktool.jar "$@"\n' | sudo tee /usr/local/bin/apktool >/dev/null
           sudo chmod +x /usr/local/bin/apktool
           echo "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)" >> "$GITHUB_PATH"
-      - name: Download base APK (release tagged base-apk)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release download base-apk -p '*.apk' -D base
+      - name: Download base APK from original build repository
+        run: |
+          mkdir -p base
+          curl -fL --retry 3 \\
+            "https://github.com/BujuHackTosh/nfsmw-android-build/releases/download/base-apk/base-apk.apk" \\
+            -o base/base-apk.apk
       - name: Restore signing key
         env:
           KS_B64: ${{ secrets.KEYSTORE_B64 }}
