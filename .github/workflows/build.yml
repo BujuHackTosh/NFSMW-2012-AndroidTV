@@ -34,7 +34,14 @@ jobs:
       - name: Restore signing key
         env:
           KS_B64: ${{ secrets.KEYSTORE_B64 }}
-        run: echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/nfsmw.jks"
+          KS_PASS: ${{ secrets.KS_PASS }}
+          KS_ALIAS: ${{ secrets.KS_ALIAS }}
+        run: |
+          test -n "$KS_B64" || { echo "::error::Missing Actions secret KEYSTORE_B64"; exit 1; }
+          test -n "$KS_PASS" || { echo "::error::Missing Actions secret KS_PASS"; exit 1; }
+          test -n "$KS_ALIAS" || { echo "::error::Missing Actions secret KS_ALIAS"; exit 1; }
+          printf '%s' "$KS_B64" | base64 --decode > "$RUNNER_TEMP/nfsmw.jks"
+          test -s "$RUNNER_TEMP/nfsmw.jks" || { echo "::error::Decoded keystore is empty"; exit 1; }
       - name: Build, align, sign
         env:
           KS: ${{ runner.temp }}/nfsmw.jks
@@ -49,7 +56,7 @@ jobs:
             export TAG="build-${{ github.run_number }}"
           fi
           echo "TAG=$TAG" >> "$GITHUB_ENV"
-          ./build.sh
+          bash ./build.sh
       - uses: actions/upload-artifact@v4
         with:
           name: nfsmw-apk
