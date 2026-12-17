@@ -1,0 +1,5 @@
+--- a/smali/com/ea/ironmonkey/GameActivityMain.smali
++++ b/smali/com/ea/ironmonkey/GameActivityMain.smali
+@@
+-    const/4 v0, 0x1
++    const/4 v0, 0x0
