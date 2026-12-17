@@ -1,0 +1,5 @@
+--- a/smali/com/ea/ironmonkey/NimbleTrackingS2SImpl.smali
++++ b/smali/com/ea/ironmonkey/NimbleTrackingS2SImpl.smali
+@@
+-    invoke-virtual {p0}, Lcom/ea/ironmonkey/NimbleTrackingS2SImpl;->sendEvent()V
++    return-void
